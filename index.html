@@ -41,6 +41,20 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 <style>
 .top{max-width:520px;margin:0 auto;padding:24px 16px 4px;text-align:center;max-height:320px;overflow:hidden;transition:max-height .45s ease,opacity .3s ease,padding .45s ease}
 body.playing .top{max-height:0;opacity:0;padding-block:0}
+.stitle{display:none}
+@media(min-width:900px){
+  .top{display:none}
+  .stitle{display:block;margin-bottom:22px}.stitle h1{font-size:44px;color:var(--ink)}.stitle p{margin:.5em 0 0;color:var(--soft);font-size:17px;max-width:32ch}
+  #play{display:grid;grid-template-columns:auto minmax(300px,380px);gap:clamp(28px,4vw,64px);align-items:center;justify-content:center;max-width:1180px;margin:0 auto;padding:8px 24px 24px;min-height:calc(100vh - 40px)}
+  #play .stage{padding:0}
+  .side{display:flex;flex-direction:column;gap:6px}
+  .side .bar{padding:0;flex-wrap:wrap;justify-content:flex-start}
+  .side .stats{font-size:20px;margin-right:auto}.side .stats b{font-size:30px}
+  .side .lvhead,.side .lvls,.side .note{margin-left:0;margin-right:0;padding-left:0;padding-right:0;max-width:none}
+  .side .lvls{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .side .note{text-align:left}
+  footer{display:none}
+}
 .top h1{font-size:clamp(30px,7vw,44px)}
 .top p{margin:.5em auto 0;color:var(--soft);max-width:44ch}
 </style>
@@ -131,16 +145,19 @@ body.playing .top{max-height:0;opacity:0;padding-block:0}
 .solid{border:0;background:#5a3520;color:#f6e7d2;text-shadow:none}
 footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
 </style>
+<aside class="side">
+<div class="stitle"><h1>La fuga di Dario</h1><p>Fai scivolare i blocchi e porta Dario fuori, verso la sua festa.</p></div>
 <div class="bar">
   <div class="stats" aria-live="polite"><b id="mv">0</b> mosse · <span id="tm">0:00</span></div>
   <button class="ghost" id="undo" disabled>Annulla</button>
   <button class="ghost" id="reset">Ricomincia</button>
 </div>
-<canvas id="fx" aria-hidden="true"></canvas>
-</div>
 <div class="lvhead"><span id="lvtitle"></span><span id="tot"></span></div>
 <div class="lvls" id="lvls" aria-label="Livelli"></div>
 <p class="note" id="note"></p>
+</aside>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
   <div class="card">
     <div class="p50 cu" id="p50" hidden>50</div>
@@ -240,7 +257,8 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     const tot=LEVELS.reduce((t,x,i)=>t+stars(bests[i],x.min),0);$('#tot').textContent=`${tot} / ${LEVELS.length*3} ★`}
 
   function layout(){
-    const avail=Math.min(tray.parentElement.clientWidth-24,480);
+    const wide=innerWidth>=900;
+    const avail=wide?Math.min((innerHeight-56)*(C+.84)/(R+.84),620):Math.min(tray.parentElement.clientWidth-24,480);
     cell=Math.max(58,Math.floor(avail/(C+.84)));pad=Math.round(cell*.42);gap=Math.max(2,Math.round(cell*.04));
     const Wt=C*cell+pad*2,Ht=R*cell+pad*2;tray.style.width=Wt+'px';tray.style.height=Ht+'px';
     Object.assign(tray.querySelector('.floor').style,{left:pad-4+'px',top:pad-4+'px',width:C*cell+8+'px',height:R*cell+8+'px'});
@@ -407,6 +425,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
   $('#retry').addEventListener('click',()=>{$('#panel').classList.remove('show');build()});
   $('#lvls').addEventListener('click',e=>{const b=e.target.closest('.lvb');if(!b)return;lv=+b.dataset.i;$('#panel').classList.remove('show');build()});
   const ro=new ResizeObserver(()=>{if(!done)layout()});ro.observe(tray.parentElement);
+  addEventListener('resize',()=>{if(!done)layout()});
   {const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(ua.includes('Mac')&&'ontouchend' in document),sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
    let seen=false;try{seen=!!localStorage.getItem('fuga-ios-hint')}catch(e){}
    if(ios&&!sa&&!seen)$('#ios').classList.add('show');

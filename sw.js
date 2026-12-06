@@ -1,4 +1,4 @@
-const CACHE = 'fuga-dario-v4';
+const CACHE = 'fuga-dario-v5';
 const FILES = [
   '/', '/index.html', '/manifest.webmanifest',
   '/fonts/ZillaSlab-Bold.woff2', '/fonts/ZillaSlab-Medium.woff2', '/fonts/Figtree.woff2',

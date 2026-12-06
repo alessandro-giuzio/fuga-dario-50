@@ -124,7 +124,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
   const I={
     flame:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 1.6-4.6 3-6.5.6 1.6 1.4 2.5 2.5 2.8C11 6.5 11 4.5 12 2z"/></svg>`,
     bike:(s,col)=>`<svg width="${s}" height="${s*.62}" viewBox="0 0 40 25" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--burn)" stroke-width="2.4"><circle cx="9" cy="17" r="6.5"/><circle cx="31" cy="17" r="6.5"/></g><path d="M9 17h9l8-10H14l4 10M26 7l5 10M26 7l-1-4h4M12 4h5" stroke="${col}" stroke-width="3"/></svg>`,
-    cedro:s=>`<svg width="${s*1.2}" height="${s}" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M4.5 15.5c-1.2-4 1.6-8.3 6.4-9.2 2.2-.4 3.6.3 5.2-.2 4.6-1.3 9.3 1.6 9.6 6.3.3 4.4-3.2 8.3-8.7 8.9-1.6.2-2.6-.4-4.1-.1-3.9.8-7.5-2-8.4-5.7z"/><path d="M15.5 6.2c.2-1.6 1-2.8 2.4-3.6"/><path d="M17.9 2.6c2.6-.6 5 .4 6.1 2.6-2.6 1-4.9.3-6.1-2.6z" fill="currentColor" fill-opacity=".25"/><path d="M15.4 4.8c-2-1.6-4.6-1.6-6.2.1 1.9 1.6 4.4 1.5 6.2-.1z" fill="currentColor" fill-opacity=".25"/><g fill="currentColor" stroke="none" opacity=".55"><circle cx="9" cy="12" r=".9"/><circle cx="12.5" cy="15.5" r=".9"/><circle cx="16" cy="11" r=".9"/><circle cx="19.5" cy="14.5" r=".9"/><circle cx="22" cy="10.5" r=".9"/><circle cx="8.5" cy="16.5" r=".9"/></g></svg>`,
+    acqua:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5C9 7 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0c0-3.9-3.5-7.5-6.5-12z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.6 3" opacity=".7"/></svg>`,
     heart:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>`,
     mic:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>`
   };
@@ -149,7 +149,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
       if(ch==='A')out.unshift({id:'D',h:2,w:2,r,c,wood:'#c98657',big:true,label:'Dario, 50 anni'});
       else if(ch==='V'){const nm=NAMES.V[n.V++];out.push({id:nm,h:2,w:1,r,c,wood:WOODS[n.V],name:nm})}
       else if(ch==='H'){const k=NAMES.H[n.H++];out.push(k==='vasco'?{id:k,h:1,w:2,r,c,wood:'#d6a86f',vasco:true,label:'Vasco'}:{id:k,h:1,w:2,r,c,wood:'#cf9a68',mamma:true,label:'Mamma Carmela'})}
-      else if(ch==='S'){const k=NAMES.S[n.S++];out.push(k==='bike-r'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#b3202c',label:'Bici rossa'}:k==='bike-b'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#1f55a6',label:'Bici blu'}:k==='cedro'?{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'cedro',label:'Santa Maria del Cedro'}:{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'flame',label:'Prometeo'})}});
+      else if(ch==='S'){const k=NAMES.S[n.S++];out.push(k==='bike-r'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#b3202c',label:'Bici rossa'}:k==='bike-b'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#1f55a6',label:'Bici blu'}:k==='cedro'?{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'acqua',label:'Acqua'}:{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'flame',label:'Prometeo'})}});
     return out}
   let lv=0,B=[],cell=80,pad=30,gap=3,moves=0,hist=[],t0=0,tick=null,done=false,drag=null,started=false;
   let bests={};try{bests=JSON.parse(localStorage.getItem('fuga-dario-12')||'{}')}catch(e){}
@@ -164,7 +164,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     if(b.mamma)return`<div style="font-size:${cell*.13}px;letter-spacing:.14em;opacity:.85">MAMMA</div><div style="display:flex;align-items:center;gap:${cell*.08}px">${I.heart(cell*.28)}<span style="font-size:${cell*.27}px">Carmela</span></div>`;
     if(b.vasco)return`<div style="display:flex;align-items:center;gap:${cell*.1}px">${I.mic(cell*.34)}<span style="font-size:${cell*.3}px">Vasco</span></div><div style="font-size:${cell*.115}px;opacity:.8;letter-spacing:.06em;white-space:nowrap">UN CONCERTO ALL'ANNO</div>`;
     if(b.icon==='bike')return I.bike(cell*.62,b.col);
-    const lbl={cedro:'Cedro',flame:'Prometeo'}[b.icon];
+    const lbl={acqua:'Acqua',flame:'Prometeo'}[b.icon];
     return`${I[b.icon](cell*.38)}<div style="font-size:${cell*.15}px;letter-spacing:.05em;line-height:1">${lbl}</div>`}
 
   function build(){

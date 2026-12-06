@@ -189,7 +189,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     return lbl?`${I[b.icon](cell*.38)}<div style="font-size:${cell*.15}px;letter-spacing:.05em;line-height:1">${lbl}</div>`:I[b.icon](cell*.5)}
 
   function build(){
-    tray.innerHTML='<div class="floor"></div><div class="exit"></div><div class="carve" id="cTop"><span class="cu">LA FUGA DI DARIO</span></div><div class="carve" id="cL">VERSO LA</div><div class="carve" id="cR">FESTA</div>';
+    tray.innerHTML='<div class="floor"></div><div class="exit"></div><div class="carve" id="cTop"><span class="cu">LA FUGA DI DARIO</span></div><div class="carve" id="cL"><span class="cu">VERSO LA</span></div><div class="carve" id="cR"><span class="cu">FESTA</span></div>';
     tray.style.setProperty('--gt',grain(41,false,{ink:'#1c0d05',a1:.55,a2:.28,disp:120,knot:true}));tray.querySelector('.floor').style.setProperty('--gf',grain(77,true,{ink:'#0d0602',a1:.6,a2:.35,disp:90}));
     B=blocksFor(LEVELS[lv].map).map((d,i)=>{const el=document.createElement('div');el.className='blk'+(d.big?' big':'');el.tabIndex=0;el.setAttribute('role','button');
       el.setAttribute('aria-label',(d.label||d.name)+'. Trascina o usa le frecce per spostare');
@@ -210,8 +210,8 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     Object.assign(tray.querySelector('.floor').style,{left:pad-4+'px',top:pad-4+'px',width:C*cell+8+'px',height:R*cell+8+'px'});
     Object.assign(tray.querySelector('.exit').style,{left:pad+cell+'px',top:pad+R*cell+'px',width:2*cell+'px',height:pad+2+'px'});
     Object.assign($('#cTop').style,{left:0,top:0,width:Wt+'px',height:pad+'px',fontSize:Math.max(14,pad*.56)+'px'});
-    Object.assign($('#cL').style,{left:0,top:pad+R*cell+'px',width:pad+cell+'px',height:pad+'px',fontSize:Math.max(10,pad*.33)+'px'});
-    Object.assign($('#cR').style,{left:pad+3*cell+'px',top:pad+R*cell+'px',width:pad+cell+'px',height:pad+'px',fontSize:Math.max(10,pad*.33)+'px'});
+    Object.assign($('#cL').style,{left:0,top:pad+R*cell+'px',width:pad+cell+'px',height:pad+'px',fontSize:Math.max(12,pad*.42)+'px'});
+    Object.assign($('#cR').style,{left:pad+3*cell+'px',top:pad+R*cell+'px',width:pad+cell+'px',height:pad+'px',fontSize:Math.max(12,pad*.42)+'px'});
     for(const b of B){b.el.innerHTML=content(b);place(b)}}
   function place(b){Object.assign(b.el.style,{left:pad+b.c*cell+gap+'px',top:pad+b.r*cell+gap+'px',width:b.w*cell-2*gap+'px',height:b.h*cell-2*gap+'px'})}
 

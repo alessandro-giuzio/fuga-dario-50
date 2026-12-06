@@ -37,7 +37,8 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 <body>
 
 <style>
-.top{max-width:520px;margin:0 auto;padding:24px 16px 4px;text-align:center}
+.top{max-width:520px;margin:0 auto;padding:24px 16px 4px;text-align:center;max-height:320px;overflow:hidden;transition:max-height .45s ease,opacity .3s ease,padding .45s ease}
+body.playing .top{max-height:0;opacity:0;padding-block:0}
 .top h1{font-size:clamp(30px,7vw,44px)}
 .top p{margin:.5em auto 0;color:var(--soft);max-width:44ch}
 </style>
@@ -68,6 +69,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 @keyframes gleam{from{background-position:100% 0}to{background-position:0 0}}
 .blk.out{transition:top 1.1s cubic-bezier(.5,0,.75,0)}
 </style>
+<div id="play">
 <main class="stage">
   <div class="tray" id="tray" aria-label="Vassoio di legno del puzzle"></div>
 </main>
@@ -102,6 +104,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
   <div class="stats" aria-live="polite"><b id="mv">0</b> mosse · <span id="tm">0:00</span></div>
   <button class="ghost" id="undo" disabled>Annulla</button>
   <button class="ghost" id="reset">Ricomincia</button>
+</div>
 </div>
 <div class="lvhead"><span id="lvtitle"></span><span id="tot"></span></div>
 <div class="lvls" id="lvls" aria-label="Livelli"></div>
@@ -224,7 +227,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     return k}
 
   function move(b,dr,dc,k){
-    if(!k)return;if(!started){started=true;t0=Date.now();tick=setInterval(()=>{if(!done)$('#tm').textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000)}
+    if(!k)return;if(!started){started=true;enterPlay();t0=Date.now();tick=setInterval(()=>{if(!done)$('#tm').textContent=fmt(Math.floor((Date.now()-t0)/1000))},1000)}
     hist.push({b,r:b.r,c:b.c});b.r+=dr*k;b.c+=dc*k;moves++;place(b);hud();
     const d=B[0];if(d.r===R-2&&d.c===1)win()}
 
@@ -245,6 +248,9 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     el.addEventListener('keydown',e=>{if(done)return;const m={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];
       if(!m)return;e.preventDefault();reach(b,...m)?move(b,...m,1):nudge(b)})}
 
+  function enterPlay(){if(document.body.classList.contains('playing'))return;document.body.classList.add('playing');
+    setTimeout(()=>{const r=$('#play').getBoundingClientRect(),y=scrollY+r.top-Math.max(8,(innerHeight-r.height)/2);
+      try{scrollTo({top:Math.max(0,y),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}catch(e){scrollTo(0,Math.max(0,y))}},470)}
   function tap(b){const opts=[[-1,0],[1,0],[0,-1],[0,1]].map(d=>[d,reach(b,...d)]).filter(o=>o[1]>0);
     if(opts.length===1){const[[dr,dc],k]=opts[0];move(b,dr,dc,k)}else nudge(b)}
   function nudge(b){b.el.classList.remove('nudge');void b.el.offsetWidth;b.el.classList.add('nudge')}

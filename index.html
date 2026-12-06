@@ -299,12 +299,13 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     const len=a.sampleRate*.5,ir=a.createBuffer(2,len,a.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}
     rev=a.createConvolver();rev.buffer=ir;const wet=a.createGain();wet.gain.value=.16;rev.connect(wet).connect(a.destination);return master}
   function out(node){const m=bus();node.connect(m);if(rev)node.connect(rev)}
-  // wood knock: damped inharmonic partials + a short bright click
-  function knock(t,f0,vol,decay){const a=actx();if(!a)return;bus();const T=a.currentTime+t;
-    [[1,1],[2.32,.55],[3.95,.32],[5.6,.16]].forEach(([r,g])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.value=f0*r*(1+(Math.random()-.5)*.02);
-      e.gain.setValueAtTime(0,T);e.gain.linearRampToValueAtTime(vol*g,T+.002);e.gain.exponentialRampToValueAtTime(.0001,T+decay/r**.5);o.connect(e);out(e);o.start(T);o.stop(T+decay+.05)});
-    const n=a.createBuffer(1,a.sampleRate*.012,a.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2);
-    const src=a.createBufferSource(),hp=a.createBiquadFilter(),g=a.createGain();src.buffer=n;hp.type='highpass';hp.frequency.value=2500;g.gain.value=vol*.6;src.connect(hp).connect(g);out(g);src.start(T)}
+  // wood tock: short filtered noise bursts (no pitched tones), like wood hitting wood
+  function burstN(T,dur,type,freq,q,vol,curve){const a=actx();const n=a.createBuffer(1,Math.max(1,a.sampleRate*dur|0),a.sampleRate),d=n.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,curve);
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();src.buffer=n;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;src.connect(f).connect(g);out(g);src.start(T)}
+  function knock(t,f0,vol,body){const a=actx();if(!a)return;bus();const T=a.currentTime+t;
+    burstN(T,.035,'bandpass',f0*(1+(Math.random()-.5)*.08),2.2,vol,6);
+    burstN(T,.06,'lowpass',body,.8,vol*.9,4)}
   // sliding friction: soft filtered noise
   function scrape(t,dur,vol){const a=actx();if(!a)return;bus();const T=a.currentTime+t,n=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=n.getChannelData(0);
     for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const src=a.createBufferSource(),bp=a.createBiquadFilter(),g=a.createGain();src.buffer=n;bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.7;
@@ -314,13 +315,14 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     [[1,1,dur],[3.93,.18,dur*.35],[9.2,.05,dur*.15]].forEach(([r,g,dd])=>{const o=a.createOscillator(),e=a.createGain();o.type='sine';o.frequency.value=f*r;
       e.gain.setValueAtTime(0,T);e.gain.linearRampToValueAtTime(vol*g,T+.006);e.gain.exponentialRampToValueAtTime(.0001,T+dd);o.connect(e);out(e);o.start(T);o.stop(T+dd+.05)})}
   const N=n=>440*Math.pow(2,(n-69)/12);
-  const sfx={clack:(size=1)=>{if(!snd)return;const f0={1:820,2:620,4:430}[size]||700;scrape(0,.15,.05);knock(.155,f0*(1+(Math.random()-.5)*.06),.32,.09)},
-    thunk:t=>{if(!snd)return;knock(t,180,.5,.16);knock(t,95,.35,.2)},
+  const sfx={clack:(size=1)=>{if(!snd)return;const f0={1:1700,2:1350,4:1000}[size]||1400;scrape(0,.15,.05);knock(.155,f0,.5,{1:420,2:330,4:240}[size]||330)},
+    thunk:t=>{if(!snd)return;knock(t,700,.55,160)},
     fanfare:big=>{if(!snd)return;
       if(!big){[72,76,79,84].forEach((m,i)=>marimba(i*.13,N(m),.7,.22));return}
-      // "Tanti auguri a te" (Happy Birthday, public domain) on marimba
-      const tune=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,2],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2.5]];
-      let t=0;const beat=.36;for(const[m,d]of tune){marimba(t,N(m),Math.max(.5,d*beat*1.6),.22);marimba(t,N(m-12),Math.max(.5,d*beat*1.6),.07);t+=d*beat}}};
+      // original festive tune written for the game, on marimba
+      const tune=[[67,.5],[72,.5],[76,.5],[79,.5],[81,.75],[79,.25],[76,.5],[72,.5],[74,.5],[76,.5],[77,.5],[81,.5],[79,1.5],[0,.5],
+        [76,.5],[79,.5],[84,.5],[83,.5],[81,.5],[77,.5],[74,.5],[71,.5],[72,.5],[76,.5],[79,.5],[83,.5],[84,2]];
+      let t=0;const beat=.3;for(const[m,d]of tune){if(m){marimba(t,N(m),Math.max(.45,d*beat*1.8),.2);if(d>=1)marimba(t,N(m-12),d*beat*1.8,.08)}t+=d*beat}}};
   const setSnd=v=>{snd=v;const sb=$('#snd');if(sb)sb.setAttribute('aria-pressed',v);try{localStorage.setItem('fuga-snd',v?'1':'0')}catch(e){}};
   tray.addEventListener('click',e=>{
     if(e.target.closest('#snd')){setSnd(!snd);if(snd){actx();sfx.clack()}toast(snd?'Suoni attivi':'Suoni spenti')}

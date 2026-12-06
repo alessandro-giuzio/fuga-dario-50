@@ -52,7 +52,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 .floor{position:absolute;border-radius:6px;background:#2e1b0f;background-image:var(--grain);background-size:260px 260px;box-shadow:inset 0 4px 10px rgb(0 0 0/.7),inset 0 0 0 1px rgb(0 0 0/.5)}
 .exit{position:absolute;background:#2e1b0f;box-shadow:inset 6px 0 8px -4px rgb(0 0 0/.7),inset -6px 0 8px -4px rgb(0 0 0/.7)}
 .carve{position:absolute;font:700 13px "Zilla Slab",Georgia,serif;letter-spacing:.08em;color:#2a160a;text-shadow:0 1px 0 rgb(255 255 255/.18);white-space:nowrap;display:flex;align-items:center;justify-content:center}
-.blk{position:absolute;border-radius:10px;touch-action:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--burn);background-color:var(--w);background-image:linear-gradient(160deg,rgb(255 255 255/.30),rgb(255 255 255/0) 42%,rgb(0 0 0/.12)),var(--grain);background-size:100% 100%,400px 400px;background-position:0 0,var(--gx) var(--gy);box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -3px 0 rgb(0 0 0/.2),inset 2px 0 0 rgb(255 255 255/.18),inset -2px 0 0 rgb(0 0 0/.12),0 4px 5px rgb(0 0 0/.45);transition:left .16s ease-out,top .16s ease-out;font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-shadow:0 1px 0 rgb(255 255 255/.45),0 -1px 0 rgb(0 0 0/.18);user-select:none;-webkit-user-select:none}
+.blk{position:absolute;border-radius:10px;touch-action:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#3b1d0a;background-color:var(--w);background-image:linear-gradient(160deg,rgb(255 248 235/.32),rgb(255 255 255/0) 38%,rgb(60 30 10/.14)),var(--g);background-size:100% 100%,cover;background-position:0 0,center;box-shadow:inset 0 1.5px 0 rgb(255 245 228/.65),inset 1.5px 0 0 rgb(255 245 228/.3),inset 0 -2.5px 0 rgb(70 35 12/.32),inset -1.5px 0 0 rgb(70 35 12/.2),inset 0 0 14px rgb(110 55 20/.28),0 1px 0 rgb(0 0 0/.45),0 5px 9px rgb(0 0 0/.38);transition:left .16s ease-out,top .16s ease-out;font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-shadow:0 1px 0 rgb(255 242 222/.5),0 -1px 0 rgb(40 18 5/.35),0 0 2px rgb(90 40 10/.35);user-select:none;-webkit-user-select:none}
 .blk.drag{transition:none;cursor:grabbing;z-index:5;box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -3px 0 rgb(0 0 0/.2),0 10px 14px rgb(0 0 0/.5)}
 .blk:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 .blk.nudge{animation:nudge .25s}
@@ -124,10 +124,15 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
   const I={
     flame:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-3 1.6-4.6 3-6.5.6 1.6 1.4 2.5 2.5 2.8C11 6.5 11 4.5 12 2z"/></svg>`,
     bike:(s,col)=>`<svg width="${s}" height="${s*.62}" viewBox="0 0 40 25" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="var(--burn)" stroke-width="2.4"><circle cx="9" cy="17" r="6.5"/><circle cx="31" cy="17" r="6.5"/></g><path d="M9 17h9l8-10H14l4 10M26 7l5 10M26 7l-1-4h4M12 4h5" stroke="${col}" stroke-width="3"/></svg>`,
-    acqua:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5C9 7 5.5 10.6 5.5 14.5a6.5 6.5 0 0 0 13 0c0-3.9-3.5-7.5-6.5-12z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.6 3" opacity=".7"/></svg>`,
+    acqua:s=>`<svg width="${s*1.15}" height="${s}" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h8v-2.5h4V9h4.5a4 4 0 0 1 4 4v2.5h-4V13H3z"/><path d="M13 6.5V4M9.5 3.5h7"/><path d="M21.5 18.5c-.9 1.3-1.4 2.1-1.4 2.8a1.4 1.4 0 0 0 2.8 0c0-.7-.5-1.5-1.4-2.8z" fill="currentColor"/></svg>`,
     heart:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>`,
     mic:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>`
   };
+  function grain(seed,vert){
+    const fx=vert?'0.055 0.0035':'0.0035 0.055',sx=vert?'0 0 9 400':'0 0 400 9',ln=vert?'<line x1="4.5" y1="0" x2="4.5" y2="400" stroke="#5a2e12" stroke-opacity=".32" stroke-width="1.6"/><line x1="7.5" y1="0" x2="7.5" y2="400" stroke="#5a2e12" stroke-opacity=".12" stroke-width="3"/>':'<line x1="0" y1="4.5" x2="400" y2="4.5" stroke="#5a2e12" stroke-opacity=".32" stroke-width="1.6"/><line x1="0" y1="7.5" x2="400" y2="7.5" stroke="#5a2e12" stroke-opacity=".12" stroke-width="3"/>';
+    const pw=vert?'9':'400',ph=vert?'400':'9',pf=vert?'0.9 0.02':'0.02 0.9';
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><pattern id="p" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse">${ln}</pattern><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${fx}" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="q" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${pf}" numOctaves="2" seed="${seed+9}"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .9 -.42"/></filter></defs><rect x="-60" y="-60" width="520" height="520" fill="url(#p)" filter="url(#w)"/><rect width="400" height="400" filter="url(#q)"/></svg>`;
+    return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
   const LEVELS=[
     {name:"Il primo giro in bici",min:14,map:'SVV.SvvSV.HhvSHhAaVVaavv'},
     {name:"Estate a Santa Maria del Cedro",min:22,map:'HhHhSAaSVaaVv..vVSVVvSvv'},
@@ -149,7 +154,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
       if(ch==='A')out.unshift({id:'D',h:2,w:2,r,c,wood:'#c98657',big:true,label:'Dario, 50 anni'});
       else if(ch==='V'){const nm=NAMES.V[n.V++];out.push({id:nm,h:2,w:1,r,c,wood:WOODS[n.V],name:nm})}
       else if(ch==='H'){const k=NAMES.H[n.H++];out.push(k==='vasco'?{id:k,h:1,w:2,r,c,wood:'#d6a86f',vasco:true,label:'Vasco'}:{id:k,h:1,w:2,r,c,wood:'#cf9a68',mamma:true,label:'Mamma Carmela'})}
-      else if(ch==='S'){const k=NAMES.S[n.S++];out.push(k==='bike-r'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#b3202c',label:'Bici rossa'}:k==='bike-b'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#1f55a6',label:'Bici blu'}:k==='cedro'?{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'acqua',label:'Acqua'}:{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'flame',label:'Prometeo'})}});
+      else if(ch==='S'){const k=NAMES.S[n.S++];out.push(k==='bike-r'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#b3202c',label:'Bici rossa'}:k==='bike-b'?{id:k,h:1,w:1,r,c,wood:'#e8c592',icon:'bike',col:'#1f55a6',label:'Bici blu'}:k==='cedro'?{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'acqua',label:'Rubinetto'}:{id:k,h:1,w:1,r,c,wood:'#e5c08b',icon:'flame',label:'Prometeo'})}});
     return out}
   let lv=0,B=[],cell=80,pad=30,gap=3,moves=0,hist=[],t0=0,tick=null,done=false,drag=null,started=false;
   let bests={};try{bests=JSON.parse(localStorage.getItem('fuga-dario-12')||'{}')}catch(e){}
@@ -164,14 +169,14 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     if(b.mamma)return`<div style="font-size:${cell*.13}px;letter-spacing:.14em;opacity:.85">MAMMA</div><div style="display:flex;align-items:center;gap:${cell*.08}px">${I.heart(cell*.28)}<span style="font-size:${cell*.27}px">Carmela</span></div>`;
     if(b.vasco)return`<div style="display:flex;align-items:center;gap:${cell*.1}px">${I.mic(cell*.34)}<span style="font-size:${cell*.3}px">Vasco</span></div><div style="font-size:${cell*.115}px;opacity:.8;letter-spacing:.06em;white-space:nowrap">UN CONCERTO ALL'ANNO</div>`;
     if(b.icon==='bike')return I.bike(cell*.62,b.col);
-    const lbl={acqua:'Acqua',flame:'Prometeo'}[b.icon];
-    return`${I[b.icon](cell*.38)}<div style="font-size:${cell*.15}px;letter-spacing:.05em;line-height:1">${lbl}</div>`}
+    const lbl={flame:'Prometeo'}[b.icon];
+    return lbl?`${I[b.icon](cell*.38)}<div style="font-size:${cell*.15}px;letter-spacing:.05em;line-height:1">${lbl}</div>`:I[b.icon](cell*.5)}
 
   function build(){
     tray.innerHTML='<div class="floor"></div><div class="exit"></div><div class="carve" id="cTop">LA FUGA DI DARIO</div><div class="carve" id="cL">VERSO LA</div><div class="carve" id="cR">FESTA</div>';
     B=blocksFor(LEVELS[lv].map).map((d,i)=>{const el=document.createElement('div');el.className='blk'+(d.big?' big':'');el.tabIndex=0;el.setAttribute('role','button');
       el.setAttribute('aria-label',(d.label||d.name)+'. Trascina o usa le frecce per spostare');
-      el.style.setProperty('--w',d.wood);el.style.setProperty('--gx',(i*137%400)+'px');el.style.setProperty('--gy',(i*91%400)+'px');
+      el.style.setProperty('--w',d.wood);el.style.setProperty('--g',grain(3+i*7,d.h>d.w));
       tray.appendChild(el);const b={...d,el};bind(b);return b});
     moves=0;hist=[];done=false;started=false;clearInterval(tick);$('#tm').textContent='0:00';
     layout();hud();notes()}

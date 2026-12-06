@@ -1,7 +1,7 @@
 const CACHE = 'fuga-dario-v5';
 const FILES = [
   '/', '/index.html', '/manifest.webmanifest',
-  '/fonts/ZillaSlab-Bold.woff2', '/fonts/ZillaSlab-Medium.woff2', '/fonts/Figtree.woff2',
+  '/fonts/ZillaSlab-Bold.woff2', '/fonts/ZillaSlab-Medium.woff2', '/fonts/Figtree.woff2', '/fonts/Cinzel.woff2', '/fonts/Kalam-Bold.woff2',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png',
   '/icons/apple-touch-icon.png', '/icons/favicon-32.png'
 ];

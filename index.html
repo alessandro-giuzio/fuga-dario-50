@@ -114,6 +114,8 @@ body.playing .info{display:grid}
 @keyframes rise{to{opacity:1;transform:none}}
 .card .pst{font-size:34px;color:#b5651d;letter-spacing:.15em;margin:-.3em 0 .2em}
 .pbtns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.shr{display:inline-flex;align-items:center;gap:8px}
+.shmsg{font-size:14px;min-height:1.2em;color:#5a3520}
 .ghost2{border:2px solid #5a3520;background:transparent;color:#4a2711;text-shadow:none}
 .card .sig{font-family:"Zilla Slab",Georgia,serif;font-weight:700;font-size:20px;margin:-.4em 0 1.2em}
 .solid{border:0;background:#5a3520;color:#f6e7d2;text-shadow:none}
@@ -137,7 +139,7 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     <div class="pst" id="pstars" aria-label="Stelle"></div>
     <p id="ptext"></p>
     <div class="sig" id="psig"><span class="ln">Cinquant'anni e non ti ferma nessuno.</span></div>
-    <div class="pbtns"><button class="solid" id="again">Prossimo livello</button><button class="ghost2" id="retry">Riprova per le tre stelle</button></div>
+    <div class="pbtns"><button class="solid" id="again">Prossimo livello</button><button class="ghost2 shr" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg>Condividi</button><span class="shmsg" id="shmsg" aria-live="polite"></span><button class="ghost2" id="retry">Riprova per le tre stelle</button></div>
   </div>
 </div>
 <style>
@@ -299,6 +301,12 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
       if(p.curl){cx.strokeStyle=p.c;cx.lineWidth=2.2;cx.beginPath();cx.arc(0,0,p.s*.8,0,Math.PI*1.4);cx.stroke()}else{cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}cx.restore()}
     raf=parts.length?requestAnimationFrame(step):0}
   const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shareText='';
+  $('#share').addEventListener('click',async()=>{
+    if(navigator.share){try{await navigator.share({text:shareText});return}catch(e){if(e&&e.name==='AbortError')return}}
+    let copied=false;try{await navigator.clipboard.writeText(shareText);copied=true}catch(e){}
+    const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent(shareText);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+    $('#shmsg').textContent=copied?'Testo copiato: incollalo dove vuoi.':'';});
   function win(){
     done=true;clearInterval(tick);const secs=Math.floor((Date.now()-t0)/1000);hud();
     const L=LEVELS[lv],best=bests[lv],rec=!best||moves<best;if(rec)bests[lv]=moves;try{localStorage.setItem('fuga-dario-12',JSON.stringify(bests))}catch(e){}
@@ -310,6 +318,10 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     $('#p50').hidden=!last;
     [...document.querySelectorAll('#psig .ln')].forEach((e,i)=>e.style.animationDelay=(1.6+i*.9)+'s');
     $('#ptext').textContent=`${moves} mosse in ${fmt(secs)} (minimo ${L.min})${moves<=L.min?'. Perfetto, meglio di così non si può!':rec&&best?'. Nuovo record!':'.'}${last?' Dario è uscito e può finalmente andare alla sua festa.':''}`;
+    const tot=LEVELS.reduce((t,x,i)=>t+stars(bests[i],x.min),0),url='https://dario50.giuz.io';
+    shareText=last?`Ho liberato Dario e l'ho portato alla sua festa! Livello 12 in ${moves} mosse ${starTxt(st)}, stelle totali ${tot}/${LEVELS.length*3}. Prova a battermi: ${url}`
+      :`Ho liberato Dario dal livello ${lv+1} in ${moves} mosse ${starTxt(st)}. Prova a battermi: ${url}`;
+    $('#shmsg').textContent='';
     $('#psig').hidden=!last;$('#again').textContent=last?'Torna ai livelli':st<3?'Prossimo livello':'Prossimo livello';$('#retry').hidden=st===3;
     setTimeout(()=>{$('#panel').classList.add('show');$('#again').focus();sfx.fanfare(last);for(let i=0;i<3;i++)sfx.thunk(.35+i*.32)},1600)}
   window.__demoWin=final=>{lv=final?LEVELS.length-1:0;build();const L=LEVELS[lv];moves=final?Math.ceil(L.min*1.2):L.min+2;started=true;t0=Date.now()-(final?412000:38000);win()};

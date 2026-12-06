@@ -48,10 +48,10 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
 
 <style>
 .stage{display:flex;justify-content:center;padding:18px 12px 6px}
-.tray{position:relative;border-radius:18px;background-color:#5a3520;background-image:linear-gradient(160deg,rgb(255 255 255/.14),transparent 35%,rgb(0 0 0/.25)),var(--grain);background-size:100% 100%,300px 300px;box-shadow:inset 0 2px 0 rgb(255 255 255/.18),inset 0 -4px 0 rgb(0 0 0/.35),0 24px 40px rgb(0 0 0/.55),0 4px 8px rgb(0 0 0/.4)}
-.floor{position:absolute;border-radius:6px;background:#2e1b0f;background-image:var(--grain);background-size:260px 260px;box-shadow:inset 0 4px 10px rgb(0 0 0/.7),inset 0 0 0 1px rgb(0 0 0/.5)}
+.tray{position:relative;border-radius:18px;background-color:#5f3820;background-image:linear-gradient(160deg,rgb(255 240 220/.16),transparent 35%,rgb(0 0 0/.28)),var(--gt);background-size:100% 100%,cover;box-shadow:inset 0 2px 0 rgb(255 255 255/.18),inset 0 -4px 0 rgb(0 0 0/.35),0 24px 40px rgb(0 0 0/.55),0 4px 8px rgb(0 0 0/.4)}
+.floor{position:absolute;border-radius:6px;background-color:#2c190d;background-image:var(--gf);background-size:cover;box-shadow:inset 0 4px 10px rgb(0 0 0/.7),inset 0 0 0 1px rgb(0 0 0/.5)}
 .exit{position:absolute;background:#2e1b0f;box-shadow:inset 6px 0 8px -4px rgb(0 0 0/.7),inset -6px 0 8px -4px rgb(0 0 0/.7)}
-.carve{position:absolute;font:700 13px "Zilla Slab",Georgia,serif;letter-spacing:.08em;color:#2a160a;text-shadow:0 1px 0 rgb(255 255 255/.18);white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.carve{position:absolute;font:700 13px "Zilla Slab",Georgia,serif;letter-spacing:.08em;color:#1a0b03;text-shadow:0 1px 0 rgb(255 215 170/.35),0 -1px 0 rgb(0 0 0/.4);white-space:nowrap;display:flex;align-items:center;justify-content:center}
 .blk{position:absolute;border-radius:10px;touch-action:none;cursor:grab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#3b1d0a;background-color:var(--w);background-image:linear-gradient(160deg,rgb(255 248 235/.32),rgb(255 255 255/0) 38%,rgb(60 30 10/.14)),var(--g);background-size:100% 100%,cover;background-position:0 0,center;box-shadow:inset 0 1.5px 0 rgb(255 245 228/.65),inset 1.5px 0 0 rgb(255 245 228/.3),inset 0 -2.5px 0 rgb(70 35 12/.32),inset -1.5px 0 0 rgb(70 35 12/.2),inset 0 0 14px rgb(110 55 20/.28),0 1px 0 rgb(0 0 0/.45),0 5px 9px rgb(0 0 0/.38);transition:left .16s ease-out,top .16s ease-out;font-family:"Zilla Slab",Georgia,serif;font-weight:700;text-shadow:0 1px 0 rgb(255 242 222/.5),0 -1px 0 rgb(40 18 5/.35),0 0 2px rgb(90 40 10/.35);user-select:none;-webkit-user-select:none}
 .blk.drag{transition:none;cursor:grabbing;z-index:5;box-shadow:inset 0 2px 0 rgb(255 255 255/.5),inset 0 -3px 0 rgb(0 0 0/.2),0 10px 14px rgb(0 0 0/.5)}
 .blk:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
@@ -131,11 +131,16 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
     heart:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>`,
     mic:s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>`
   };
-  function grain(seed,vert){
-    const fx=vert?'0.055 0.0035':'0.0035 0.055',sx=vert?'0 0 9 400':'0 0 400 9',ln=vert?'<line x1="4.5" y1="0" x2="4.5" y2="400" stroke="#5a2e12" stroke-opacity=".32" stroke-width="1.6"/><line x1="7.5" y1="0" x2="7.5" y2="400" stroke="#5a2e12" stroke-opacity=".12" stroke-width="3"/>':'<line x1="0" y1="4.5" x2="400" y2="4.5" stroke="#5a2e12" stroke-opacity=".32" stroke-width="1.6"/><line x1="0" y1="7.5" x2="400" y2="7.5" stroke="#5a2e12" stroke-opacity=".12" stroke-width="3"/>';
-    const pw=vert?'9':'400',ph=vert?'400':'9',pf=vert?'0.9 0.02':'0.02 0.9';
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><pattern id="p" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse">${ln}</pattern><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${fx}" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="q" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${pf}" numOctaves="2" seed="${seed+9}"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .9 -.42"/></filter></defs><rect x="-60" y="-60" width="520" height="520" fill="url(#p)" filter="url(#w)"/><rect width="400" height="400" filter="url(#q)"/></svg>`;
+  function grain(seed,vert,o={}){
+    const ink=o.ink||'#5a2e12',a1=o.a1??.36,a2=o.a2??.15,disp=o.disp??85;
+    const L=[[3,1.4,a1],[6.5,2.8,a2],[10.5,1,a1*.7],[14,1.8,a1*.9],[18.5,3.6,a2],[22,1.1,a1],[24.6,.8,a1*.5]];
+    const line=(p,w,a)=>vert?`<line x1="${p}" y1="0" x2="${p}" y2="400" stroke="${ink}" stroke-opacity="${a}" stroke-width="${w}"/>`:`<line x1="0" y1="${p}" x2="400" y2="${p}" stroke="${ink}" stroke-opacity="${a}" stroke-width="${w}"/>`;
+    const pw=vert?26:400,ph=vert?400:26,fx=vert?'0.05 0.003':'0.003 0.05',pf=vert?'0.9 0.02':'0.02 0.9';
+    let knot='';if(o.knot){const cx=80+(seed*53)%240,cy=80+(seed*97)%240,rx=vert?7:16,ry=vert?16:7;
+      knot=`<g fill="none" stroke="${ink}">${[1,1.8,2.7,3.8].map((k,n)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx*k}" ry="${ry*k}" stroke-opacity="${.55-n*.1}" stroke-width="${1.6-n*.2}"/>`).join('')}<ellipse cx="${cx}" cy="${cy}" rx="${rx*.6}" ry="${ry*.6}" fill="${ink}" fill-opacity=".45" stroke="none"/></g>`}
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><defs><pattern id="p" width="${pw}" height="${ph}" patternUnits="userSpaceOnUse">${L.map(x=>line(...x)).join('')}</pattern><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${fx}" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${disp}" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="q" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${pf}" numOctaves="2" seed="${seed+9}"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .15 0 0 0 0 .05 0 0 0 .9 -.42"/></filter></defs><g filter="url(#w)"><rect x="-80" y="-80" width="560" height="560" fill="url(#p)"/>${knot}</g><rect width="400" height="400" filter="url(#q)"/></svg>`;
     return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")'}
+  const SPECIES=['#e6c18e','#d9ab76','#e2c79a','#cf9f6a','#dcb382','#d2a271','#e8c99c','#c99a66'];
   const LEVELS=[
     {name:"Il primo giro in bici",min:14,map:'SVV.SvvSV.HhvSHhAaVVaavv'},
     {name:"Estate a Santa Maria del Cedro",min:22,map:'HhHhSAaSVaaVv..vVSVVvSvv'},
@@ -180,9 +185,10 @@ footer{text-align:center;color:#6f6961;font-size:13px;padding:28px 16px 36px}
 
   function build(){
     tray.innerHTML='<div class="floor"></div><div class="exit"></div><div class="carve" id="cTop">LA FUGA DI DARIO</div><div class="carve" id="cL">VERSO LA</div><div class="carve" id="cR">FESTA</div>';
+    tray.style.setProperty('--gt',grain(41,false,{ink:'#1c0d05',a1:.55,a2:.28,disp:120,knot:true}));tray.querySelector('.floor').style.setProperty('--gf',grain(77,true,{ink:'#0d0602',a1:.6,a2:.35,disp:90}));
     B=blocksFor(LEVELS[lv].map).map((d,i)=>{const el=document.createElement('div');el.className='blk'+(d.big?' big':'');el.tabIndex=0;el.setAttribute('role','button');
       el.setAttribute('aria-label',(d.label||d.name)+'. Trascina o usa le frecce per spostare');
-      el.style.setProperty('--w',d.wood);el.style.setProperty('--g',grain(3+i*7,d.h>d.w));
+      el.style.setProperty('--w',d.big?'#c27a4c':(d.icon==='bike'?'#e6c99e':SPECIES[(i*5)%SPECIES.length]));el.style.setProperty('--g',grain(3+i*7,d.h>d.w,{knot:i===2||i===7||i===10}));
       tray.appendChild(el);const b={...d,el};bind(b);return b});
     moves=0;hist=[];done=false;started=false;clearInterval(tick);$('#tm').textContent='0:00';
     layout();hud();notes()}
